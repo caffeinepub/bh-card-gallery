@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 17,
+  "summary": "Clean, modern, photo-forward web platform for sports card collectors to visually showcase their collection as card-like templates, capture flexible card details (including user-entered sport), and track simple realized investment performance focused on purchase vs sold price (profit/loss) over time (no current value/unrealized calculations).",
+  "architectural_notes": [],
+  "known_issues": [
+    "Intermittent failure: image upload sometimes does not work.",
+    "Intermittent failure: deleting a card sometimes does not work.",
+    "Uploaded photos do not load/display in the gallery where card images should appear.",
+    "Image upload still failing (user reports upload not working)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-user-authentication-using-internet-identity-so-each-collector-can-securely-access-only-their-own-collection-after-sign-in",
+      "title": "Implement user authentication using Internet Identity so each collector can securely access only their own collection after sign-in.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-clean-visually-driven-collection-dashboard-that-shows-the-signed-in-user-s-cards-as-a-photo-based-gallery-digital-display-case-with-responsive-grid-layout-and-quick-access-to-add-edit-cards",
+      "title": "Create a clean, visually driven collection dashboard that shows the signed-in user’s cards as a photo-based gallery (digital display case) with responsive grid layout and quick access to add/edit cards.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-full-crud-for-card-entries-with-the-following-fields-at-minimum-player-name-year-set-card-number-condition-grade-purchase-price-date-acquired-and-current-value",
+      "title": "Support full CRUD for card entries with the following fields (at minimum): player name, year, set, card number, condition/grade, purchase price, date acquired, and current value.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-card-photo-management-so-users-can-upload-an-image-per-card-update-replace-it-and-remove-it-and-the-gallery-uses-these-images-as-the-primary-visual-element",
+      "title": "Add card photo management so users can upload an image per card, update/replace it, and remove it, and the gallery uses these images as the primary visual element.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-card-details-view-that-is-photo-forward-and-shows-key-metadata-plus-financial-performance-for-that-card-including-profit-loss-calculated-from-purchase-price-and-current-value",
+      "title": "Provide a card details view that is photo-forward and shows key metadata plus financial performance for that card, including profit/loss calculated from purchase price and current value.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-collection-level-financial-tracking-that-displays-at-a-glance-total-invested-sum-of-purchase-prices-current-collection-value-sum-of-current-values-and-overall-profit-loss-and-performance-summary",
+      "title": "Add collection-level financial tracking that displays at a glance: total invested (sum of purchase prices), current collection value (sum of current values), and overall profit/loss and performance summary.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-simple-organization-and-browsing-tools-for-the-gallery-search-by-player-name-and-basic-filtering-sorting-e-g-year-set-profit-loss-date-acquired",
+      "title": "Add simple organization and browsing tools for the gallery: search by player name and basic filtering/sorting (e.g., year, set, profit/loss, date acquired).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-coherent-visual-theme-that-feels-clean-modern-and-hobby-focused-sports-card-display-case-vibe-and-apply-it-consistently-across-navigation-gallery-forms-and-empty-states-avoid-a-spreadsheet-inventory-software-look",
+      "title": "Establish a coherent visual theme that feels clean, modern, and hobby-focused (sports card display case vibe), and apply it consistently across navigation, gallery, forms, and empty states (avoid a spreadsheet/inventory-software look).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-an-empty-state-experience-for-first-time-users-that-guides-them-to-add-their-first-card-and-explains-briefly-the-photo-based-workflow",
+      "title": "Include an empty-state experience for first-time users that guides them to add their first card and explains (briefly) the photo-based workflow.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-product-branding-across-the-app-to-use-the-name-bh-card-gallery-including-header-footer-login-page-and-browser-tab-title-replacing-the-existing-cardvault-text",
+      "title": "Update the product branding across the app to use the name “BH Card Gallery” (including header, footer, login page, and browser tab title), replacing the existing “CardVault” text.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-add-edit-card-ui-to-capture-the-new-fields-required-sport-select-baseball-basketball-football-required-team-text-required-date-acquired-date-picker-input-optional-sold-price-number-optional-notes-multiline-ensure-validation-matches-required-optional-status-and-that-edits-correctly-prefill-existing-values",
+      "title": "Update the Add/Edit Card UI to capture the new fields: required sport (select: Baseball, Basketball, Football), required team (text), required date acquired (date picker/input), optional sold price (number), optional notes (multiline). Ensure validation matches required/optional status and that edits correctly prefill existing values.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adjust-profit-loss-calculations-and-displays-to-prioritize-sales-based-performance-when-a-card-has-a-sold-price-compute-p-l-as-sold-price-purchase-price-and-label-it-as-sold-p-l-otherwise-compute-p-l-as-current-value-purchase-price-and-label-it-as-unrealized-p-l-update-per-card-tile-card-details-and-collection-summary-totals-to-use-this-rule-consistently",
+      "title": "Adjust profit/loss calculations and displays to prioritize sales-based performance: when a card has a sold price, compute P/L as (sold price − purchase price) and label it as Sold P/L; otherwise compute P/L as (current value − purchase price) and label it as Unrealized P/L. Update per-card tile, card details, and collection summary totals to use this rule consistently.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-gallery-browsing-controls-to-filter-cards-by-sport-and-apply-the-filter-to-the-dashboard-gallery-results-alongside-existing-search-sort-condition-filtering",
+      "title": "Add gallery browsing controls to filter cards by sport, and apply the filter to the dashboard gallery results alongside existing search/sort/condition filtering.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-card-gallery-tile-and-card-details-presentation-to-feel-like-a-realistic-sports-card-template-baseball-basketball-football-while-keeping-the-app-photo-forward-the-template-styling-should-vary-subtly-by-sport-and-frame-the-card-image-and-key-metadata-in-a-real-card-layout",
+      "title": "Update the card gallery tile and card details presentation to feel like a realistic sports card template (baseball/basketball/football), while keeping the app photo-forward. The template styling should vary subtly by sport and frame the card image and key metadata in a “real card” layout.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-new-generated-template-frame-images-and-updated-branding-assets-as-static-frontend-assets-under-frontend-public-assets-generated-and-update-the-ui-to-reference-the-new-filenames-where-applicable-do-not-serve-generated-images-via-the-backend",
+      "title": "Integrate new generated template frame images and updated branding assets as static frontend assets under frontend/public/assets/generated, and update the UI to reference the new filenames where applicable (do not serve generated images via the backend).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-card-data-model-to-support-custom-user-defined-tags-per-card-e-g-rookie-vintage-autographed-persisted-per-user-alongside-existing-card-fields",
+      "title": "Extend the card data model to support custom user-defined tags per card (e.g., \"rookie\", \"vintage\", \"autographed\"), persisted per user alongside existing card fields.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-add-edit-card-ui-to-allow-users-to-add-remove-tags-on-a-card-using-a-simple-clean-interaction-e-g-input-add-removable-chips",
+      "title": "Update the Add/Edit Card UI to allow users to add/remove tags on a card using a simple, clean interaction (e.g., input + add, removable chips).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-gallery-filtering-and-search-enhancements-so-users-can-find-cards-by-tag-and-by-additional-core-fields-beyond-player-name-at-minimum-team-and-set-optionally-year-and-card-number-while-keeping-the-existing-sport-condition-filters-and-sorting",
+      "title": "Add gallery filtering and search enhancements so users can find cards by tag and by additional core fields beyond player name (at minimum: team and set; optionally: year and card number) while keeping the existing sport/condition filters and sorting.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-hover-quick-view-details-on-each-gallery-card-tile-so-users-can-see-key-information-without-opening-the-card-details-page",
+      "title": "Implement hover/quick-view details on each gallery card tile so users can see key information without opening the card details page.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-tags-in-the-card-tile-and-card-details-view-in-a-visually-consistent-manner-e-g-small-badges-and-ensure-tags-are-included-anywhere-card-metadata-is-shown-prominently",
+      "title": "Display tags in the card tile and card details view in a visually consistent manner (e.g., small badges), and ensure tags are included anywhere card metadata is shown prominently.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-following-card-fields-optional-end-to-end-backend-type-canister-apis-frontend-forms-so-users-can-leave-them-blank-card-number-condition-grade-date-acquired-and-date-sold",
+      "title": "Make the following card fields optional end-to-end (backend type + canister APIs + frontend forms) so users can leave them blank: Card Number, Condition/Grade, Date Acquired, and Date Sold.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-all-frontend-ui-and-calculations-that-depend-on-current-value-unrealized-value-and-make-financial-performance-purely-sale-based-only-compute-and-display-profit-loss-when-a-sold-price-exists-otherwise-show-a-clear-not-sold-state-without-profit-loss-totals",
+      "title": "Remove all frontend UI and calculations that depend on current value/unrealized value, and make financial performance purely sale-based: only compute and display profit/loss when a Sold Price exists; otherwise show a clear 'Not sold' state without profit/loss totals.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-gallery-card-tile-hover-quick-view-mode-so-no-additional-overlay-appears-on-hover-while-keeping-the-rest-of-the-card-tile-layout-clean-and-functional-including-edit-access",
+      "title": "Remove the gallery card tile hover/quick-view mode so no additional overlay appears on hover, while keeping the rest of the card tile layout clean and functional (including edit access).",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-add-edit-card-ui-to-make-sport-a-manual-text-input-not-a-select-and-update-gallery-sport-filtering-controls-to-work-with-user-entered-sport-text",
+      "title": "Update the Add/Edit Card UI to make Sport a manual text input (not a select), and update gallery sport filtering controls to work with user-entered sport text.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-realized-profit-loss-values-are-color-coded-consistently-across-the-ui-profit-must-render-in-green-and-loss-must-render-in-red-wherever-profit-loss-is-displayed-card-tiles-card-details-and-collection-summary",
+      "title": "Ensure realized Profit/Loss values are color-coded consistently across the UI: profit must render in green and loss must render in red wherever Profit/Loss is displayed (card tiles, card details, and collection summary).",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-clear-user-accessible-actions-to-edit-and-delete-a-card-entry-from-the-collection-ui-including-a-delete-confirmation-and-correct-ui-refresh-after-deletion",
+      "title": "Provide clear, user-accessible actions to edit and delete a card entry from the collection UI, including a delete confirmation and correct UI refresh after deletion.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-card-deletion-reliability-by-ensuring-the-ui-deletes-the-correct-card-record-even-after-cards-have-been-deleted-added-previously-no-index-based-id-assumptions",
+      "title": "Fix card deletion reliability by ensuring the UI deletes the correct card record even after cards have been deleted/added previously (no index-based ID assumptions).",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adjust-the-getallcards-data-flow-so-the-frontend-receives-and-uses-stable-cardid-values-rather-than-array-indexes-when-rendering-editing-and-deleting-cards",
+      "title": "Adjust the getAllCards data flow so the frontend receives and uses stable CardId values rather than array indexes when rendering, editing, and deleting cards.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-intermittent-image-upload-issues-in-the-photo-uploader-by-making-file-selection-robust-including-allowing-the-same-file-to-be-selected-again-and-by-improving-validation-error-handling-messages",
+      "title": "Fix intermittent image upload issues in the photo uploader by making file selection robust (including allowing the same file to be selected again) and by improving validation/error handling messages.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-optional-auto-crop-resize-option-during-photo-upload-that-processes-the-selected-image-so-it-focuses-on-the-card-area-and-minimizes-background-then-saves-the-processed-image-as-the-card-photo",
+      "title": "Add an optional 'Auto-crop/resize' option during photo upload that processes the selected image so it focuses on the card area and minimizes background, then saves the processed image as the card photo.",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-gallery-image-rendering-so-uploaded-card-photos-reliably-display-for-both-jpeg-and-png-uploads-by-generating-blob-urls-with-the-correct-detected-mime-type-instead-of-always-using-image-jpeg",
+      "title": "Fix gallery image rendering so uploaded card photos reliably display for both JPEG and PNG uploads by generating blob URLs with the correct detected MIME type instead of always using \"image/jpeg\".",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-prevent-broken-image-states-from-silently-failing-in-the-gallery-by-handling-image-load-errors-on-card-tiles-and-showing-a-clear-fallback-when-the-photo-cannot-be-rendered",
+      "title": "Prevent broken-image states from silently failing in the gallery by handling image load errors on card tiles and showing a clear fallback when the photo cannot be rendered.",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-blob-urls-created-for-card-photos-are-not-re-created-on-every-render-and-are-properly-cleaned-up-to-avoid-memory-leaks-while-scrolling-filtering-the-gallery",
+      "title": "Ensure blob URLs created for card photos are not re-created on every render and are properly cleaned up to avoid memory leaks while scrolling/filtering the gallery.",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-add-edit-card-flow-so-selecting-a-photo-actually-uploads-saves-the-image-to-the-backend-and-persists-after-the-dialog-closes-and-the-page-refreshes",
+      "title": "Fix the Add/Edit Card flow so selecting a photo actually uploads/saves the image to the backend and persists after the dialog closes and the page refreshes.",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-cardformdialog-submit-logic-to-correctly-orchestrate-card-creation-update-with-photo-mutations-using-the-existing-react-query-hooks-useaddcard-useupdatecard-useaddcardphoto-useremovecardphoto-including-handling-these-cases-add-card-with-photo-add-card-without-photo-edit-card-with-unchanged-photo-edit-card-with-new-replaced-photo-edit-card-with-removed-photo",
+      "title": "Update the CardFormDialog submit logic to correctly orchestrate card creation/update with photo mutations using the existing React Query hooks (useAddCard, useUpdateCard, useAddCardPhoto, useRemoveCardPhoto), including handling these cases: add card with photo, add card without photo, edit card with unchanged photo, edit card with new/replaced photo, edit card with removed photo.",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-user-visible-error-handling-for-photo-upload-save-failures-by-surfacing-the-backend-error-message-when-available-and-distinguishing-between-a-image-processing-validation-issues-and-b-upload-save-issues-so-users-can-understand-why-the-image-did-not-upload",
+      "title": "Improve user-visible error handling for photo upload/save failures by surfacing the backend error message (when available) and distinguishing between (a) image processing/validation issues and (b) upload/save issues, so users can understand why the image did not upload.",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Photo-based collection gallery/dashboard that visually displays a user's cards like a digital display case",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Card image upload and management (add/remove/update photos per card)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Card entry details fields (player name, year, set, card number, condition/grade, purchase price, date acquired, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "User accounts/login so collectors can access their own collection on sign-in",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Persist all collection data in the Motoko canister within a single-actor backend, including per-user card records and any associated image storage references/bytes as needed by the chosen approach.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Card-first UI: display cards using a realistic sports card template look/feel (baseball/basketball/football) as the primary visual presentation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add sport + team fields and enable filtering/browsing by sport (and optionally team) to navigate the collection",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Support sold price and sales-based P/L tracking (purchase price vs sold price), with optional notes field for flexible record-keeping",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Support custom tags on cards (e.g., rookie/vintage/autographed) and enable filtering/searching by tags in the gallery",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Update backend card CRUD interfaces to allow creating and editing a card’s tags, and provide a safe default for existing cards when upgrading.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Remove all current value/unrealized P&L calculations and related UI; financial performance should be based on realized sale data only (purchase vs sold price)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Change sport input from fixed select/hover behavior to manual user-entered text when adding/editing a card (keep the UI clean and flexible)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Make Card Number, Condition/Grade, Date Acquired, and Date Sold optional fields in the card entry model and Add/Edit UI (allow blank values)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Update the backend Card data model to remove support for current value/unrealized value tracking and to support flexible user-entered sport text instead of a fixed SportType enum.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Add a conditional state migration so existing stored card records are upgraded to the new schema without data loss, including mapping prior SportType values to sport text and providing safe defaults for removed/renamed fields.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Color-code realized profit/loss displays: profit in green and loss in red wherever P/L is shown",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Ensure users can edit and delete card entries from the UI (collection/gallery and/or card details)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Add an option to auto-resize/auto-crop uploaded card photos so the image captures just the card (minimize background)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Update the backend card ID generation so new cards never reuse/overwrite an existing CardId after deletions (monotonically increasing per user, or computed as max existing ID + 1).",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "BH Card Gallery",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

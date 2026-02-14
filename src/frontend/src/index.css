@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    
+    /* Sports card theme - warm, earthy tones inspired by vintage cards */
+    --background: 0.98 0.01 45;
+    --foreground: 0.25 0.02 45;
+    
+    --card: 1 0 0;
+    --card-foreground: 0.25 0.02 45;
+    
+    --popover: 1 0 0;
+    --popover-foreground: 0.25 0.02 45;
+    
+    /* Deep burgundy/maroon for primary - classic sports card feel */
+    --primary: 0.42 0.15 15;
+    --primary-foreground: 0.98 0.01 45;
+    
+    /* Warm cream for secondary */
+    --secondary: 0.95 0.02 45;
+    --secondary-foreground: 0.25 0.02 45;
+    
+    --muted: 0.95 0.02 45;
+    --muted-foreground: 0.55 0.02 45;
+    
+    /* Warm amber accent */
+    --accent: 0.88 0.08 60;
+    --accent-foreground: 0.25 0.02 45;
+    
+    /* Green for success/profit */
+    --success: 0.60 0.18 145;
+    --success-foreground: 0.98 0.01 45;
+    
+    /* Red for destructive/loss */
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 45;
+    
+    --border: 0.90 0.01 45;
+    --input: 0.90 0.01 45;
+    --ring: 0.42 0.15 15;
+    
+    --chart-1: 0.42 0.15 15;
+    --chart-2: 0.65 0.12 35;
+    --chart-3: 0.75 0.10 55;
+    --chart-4: 0.50 0.18 20;
+    --chart-5: 0.82 0.08 65;
+  }
+
+  .dark {
+    /* Dark mode - deep charcoal with warm undertones */
+    --background: 0.18 0.02 45;
+    --foreground: 0.95 0.01 45;
+    
+    --card: 0.22 0.02 45;
+    --card-foreground: 0.95 0.01 45;
+    
+    --popover: 0.20 0.02 45;
+    --popover-foreground: 0.95 0.01 45;
+    
+    /* Lighter burgundy for dark mode */
+    --primary: 0.65 0.15 15;
+    --primary-foreground: 0.18 0.02 45;
+    
+    --secondary: 0.28 0.02 45;
+    --secondary-foreground: 0.95 0.01 45;
+    
+    --muted: 0.28 0.02 45;
+    --muted-foreground: 0.65 0.02 45;
+    
+    --accent: 0.45 0.08 60;
+    --accent-foreground: 0.95 0.01 45;
+    
+    /* Brighter green for dark mode success/profit */
+    --success: 0.65 0.16 145;
+    --success-foreground: 0.18 0.02 45;
+    
+    /* Brighter red for dark mode destructive/loss */
+    --destructive: 0.60 0.20 25;
+    --destructive-foreground: 0.18 0.02 45;
+    
+    --border: 0.30 0.02 45;
+    --input: 0.30 0.02 45;
+    --ring: 0.65 0.15 15;
+    
+    --chart-1: 0.65 0.15 15;
+    --chart-2: 0.75 0.12 35;
+    --chart-3: 0.82 0.10 55;
+    --chart-4: 0.58 0.18 20;
+    --chart-5: 0.88 0.08 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}

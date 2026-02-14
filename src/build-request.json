@@ -1,0 +1,80 @@
+{
+  "kind": "build_request",
+  "title": "Fix card photo upload so images reliably save and appear in gallery",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-40",
+      "text": "Fix the Add/Edit Card flow so selecting a photo actually uploads/saves the image to the backend and persists after the dialog closes and the page refreshes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "image still not uploading"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When adding a new card, selecting a photo in the dialog and saving the card results in the photo appearing on the card tile in the gallery.",
+        "Refreshing the page after adding a card with a photo still shows the saved photo.",
+        "When editing an existing card, changing the photo updates the saved photo shown in gallery and on the card details page.",
+        "When editing an existing card and removing the photo, the photo is removed from the backend and the UI reflects the removal after save.",
+        "No photo is lost due to the form sending it only as part of the Card object without calling the dedicated photo upload/remove mutation."
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "text": "Update the CardFormDialog submit logic to correctly orchestrate card creation/update with photo mutations using the existing React Query hooks (useAddCard, useUpdateCard, useAddCardPhoto, useRemoveCardPhoto), including handling these cases: add card with photo, add card without photo, edit card with unchanged photo, edit card with new/replaced photo, edit card with removed photo.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "image still not uploading"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Add card with photo: after the card is created and a new CardId is returned, the UI calls addCardPhoto with that CardId and the selected Uint8Array photo bytes.",
+        "Add card without photo: no addCardPhoto call is made.",
+        "Edit card with replaced photo: after updateCard succeeds, addCardPhoto is called for that CardId with the new photo bytes.",
+        "Edit card with removed photo: after updateCard succeeds, removeCardPhoto is called for that CardId.",
+        "On success, the cards query and the specific card query are invalidated/refetched so the gallery/details update without manual reload.",
+        "If photo upload fails, the user sees a clear English error toast and the card data save state is not silently reported as fully successful."
+      ]
+    },
+    {
+      "id": "REQ-42",
+      "text": "Improve user-visible error handling for photo upload/save failures by surfacing the backend error message (when available) and distinguishing between (a) image processing/validation issues and (b) upload/save issues, so users can understand why the image did not upload.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "image still not uploading"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If validateImageFile rejects a file, show a specific English error toast (existing behavior preserved).",
+        "If auto-crop/resize processing fails, show a specific English error toast indicating processing failed.",
+        "If the backend call to addCardPhoto/removeCardPhoto fails, show a specific English error toast indicating the save/upload failed (include error.message when available).",
+        "No silent failures: a failed photo save does not leave the UI implying the photo was saved when it was not."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or any sources under frontend/src/components/ui (compose instead).",
+    "Backend remains single-actor; keep all Motoko logic in backend/main.mo unless a state migration is strictly required."
+  ],
+  "nonGoals": [
+    "Adding new image formats beyond JPEG/PNG.",
+    "Implementing third-party storage/CDN for images.",
+    "Changing authentication behavior."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

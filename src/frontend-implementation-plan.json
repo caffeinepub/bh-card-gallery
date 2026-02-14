@@ -1,0 +1,76 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Card photo persistence by correctly orchestrating photo save/remove mutations in Add/Edit flow",
+  "requirements": [
+    {
+      "id": "REQ-40",
+      "summary": "Ensure Add/Edit Card photo selection actually persists by saving/removing photos via dedicated photo mutations, so gallery/details show correct photos after dialog close and refresh.",
+      "acceptanceCriteria": [
+        "When adding a new card, selecting a photo in the dialog and saving the card results in the photo appearing on the card tile in the gallery.",
+        "Refreshing the page after adding a card with a photo still shows the saved photo.",
+        "When editing an existing card, changing the photo updates the saved photo shown in gallery and on the card details page.",
+        "When editing an existing card and removing the photo, the photo is removed from the backend and the UI reflects the removal after save.",
+        "No photo is lost due to the form sending it only as part of the Card object without calling the dedicated photo upload/remove mutation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CardFormDialog.tsx",
+          "operation": "modify",
+          "description": "Stop attempting to persist photos by embedding bytes in the Card object; instead track initial vs current photo state and persist changes via the dedicated photo mutations so photos remain after dialog close/refresh and correctly update/remove on edit."
+        },
+        {
+          "path": "frontend/src/components/CardPhotoUploader.tsx",
+          "operation": "modify",
+          "description": "Adjust the uploader’s local behavior/messages so the selected/confirmed photo state passed to the form cleanly represents the user's intended saved photo (including explicit removal), supporting reliable persistence through the form submit orchestration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "summary": "Update CardFormDialog submit logic to orchestrate add/update with addCardPhoto/removeCardPhoto mutations for all photo-change cases and ensure queries refetch after success.",
+      "acceptanceCriteria": [
+        "Add card with photo: after the card is created and a new CardId is returned, the UI calls addCardPhoto with that CardId and the selected Uint8Array photo bytes.",
+        "Add card without photo: no addCardPhoto call is made.",
+        "Edit card with replaced photo: after updateCard succeeds, addCardPhoto is called for that CardId with the new photo bytes.",
+        "Edit card with removed photo: after updateCard succeeds, removeCardPhoto is called for that CardId.",
+        "On success, the cards query and the specific card query are invalidated/refetched so the gallery/details update without manual reload.",
+        "If photo upload fails, the user sees a clear English error toast and the card data save state is not silently reported as fully successful."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CardFormDialog.tsx",
+          "operation": "modify",
+          "description": "Implement sequential submit orchestration using existing React Query hooks (useAddCard, useUpdateCard, useAddCardPhoto, useRemoveCardPhoto): (1) create/update card data first (without photo field), (2) based on tracked photo state run addCardPhoto/removeCardPhoto as needed for: add w/ photo, add w/o photo, edit unchanged, edit replace, edit remove, and (3) only show full success once all required steps succeed; ensure refetch/invalidation occurs via the existing hooks after each successful mutation."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Tighten/clarify mutation typings and returned values (without changing backend interaction behavior) to support the updated CardFormDialog orchestration, and ensure the existing invalidations for ['cards'] and ['card', id] are consistently triggered for photo mutations and card mutations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-42",
+      "summary": "Improve user-visible error handling for photo validation, processing, and backend save/remove failures with clear English toasts and surfaced backend messages when available.",
+      "acceptanceCriteria": [
+        "If validateImageFile rejects a file, show a specific English error toast (existing behavior preserved).",
+        "If auto-crop/resize processing fails, show a specific English error toast indicating processing failed.",
+        "If the backend call to addCardPhoto/removeCardPhoto fails, show a specific English error toast indicating the save/upload failed (include error.message when available).",
+        "No silent failures: a failed photo save does not leave the UI implying the photo was saved when it was not."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CardPhotoUploader.tsx",
+          "operation": "modify",
+          "description": "Differentiate and message client-side failures: keep validateImageFile rejection toasts as-is, but on auto-crop/resize or file-read/processing exceptions show a specific 'processing failed' English toast (optionally including the thrown message when helpful) so users can distinguish processing issues from upload/save issues."
+        },
+        {
+          "path": "frontend/src/components/CardFormDialog.tsx",
+          "operation": "modify",
+          "description": "Add explicit error handling around addCardPhoto/removeCardPhoto mutation failures: show a clear English toast indicating photo upload/save failed (including error.message when available) and avoid reporting the overall save as fully successful when the photo step fails (e.g., do not close the dialog and do not show the standard success toast for the combined operation)."
+        }
+      ]
+    }
+  ]
+}

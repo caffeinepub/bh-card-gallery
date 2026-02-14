@@ -1,0 +1,67 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-the-add-edit-card-flow-so-selecting-a-photo-actually-uploads-saves-the-image-to-the-backend-and-persists-after-the-dialog-closes-and-the-page-refreshes",
+      "featureTitle": "Fix the Add/Edit Card flow so selecting a photo actually uploads/saves the image to the backend and persists after the dialog closes and the page refreshes.",
+      "files": [
+        "frontend/src/components/CardFormDialog.tsx",
+        "frontend/src/components/CardPhotoUploader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-40"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-cardformdialog-submit-logic-to-correctly-orchestrate-card-creation-update-with-photo-mutations-using-the-existing-react-query-hooks-useaddcard-useupdatecard-useaddcardphoto-useremovecardphoto-including-handling-these-cases-add-card-with-photo-add-card-without-photo-edit-card-with-unchanged-photo-edit-card-with-new-replaced-photo-edit-card-with-removed-photo",
+      "featureTitle": "Update the CardFormDialog submit logic to correctly orchestrate card creation/update with photo mutations using the existing React Query hooks (useAddCard, useUpdateCard, useAddCardPhoto, useRemoveCardPhoto), including handling these cases: add card with photo, add card without photo, edit card with unchanged photo, edit card with new/replaced photo, edit card with removed photo.",
+      "files": [
+        "frontend/src/components/CardFormDialog.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-41"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-improve-user-visible-error-handling-for-photo-upload-save-failures-by-surfacing-the-backend-error-message-when-available-and-distinguishing-between-a-image-processing-validation-issues-and-b-upload-save-issues-so-users-can-understand-why-the-image-did-not-upload",
+      "featureTitle": "Improve user-visible error handling for photo upload/save failures by surfacing the backend error message (when available) and distinguishing between (a) image processing/validation issues and (b) upload/save issues, so users can understand why the image did not upload.",
+      "files": [
+        "frontend/src/components/CardFormDialog.tsx",
+        "frontend/src/components/CardPhotoUploader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-42"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

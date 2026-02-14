@@ -1,0 +1,23 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T07:32:17.266Z",
+  "summary": "Diff focuses on frontend fixes for card photo handling: CardFormDialog now tracks initial vs current photo state and uses dedicated photo mutations (add/remove), while CardPhotoUploader adds preview/processing flow with clearer toasts. No clearly unimplemented BuildRequest requirements are evident from the provided (truncated) diff summary, but one additional UI capability (auto-crop toggle) appears beyond the explicit request.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Auto-crop and resize toggle with preview/confirm workflow and success toasts in the photo uploader.",
+      "reason": "BuildRequest asks to fix reliable upload/save orchestration and improve error handling; it does not request adding new photo editing capabilities/UI such as an auto-crop/resize toggle or a preview confirmation flow.",
+      "evidence": [
+        "frontend/src/components/CardPhotoUploader.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.6,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/CardFormDialog.tsx",
+    "frontend/src/components/CardPhotoUploader.tsx",
+    "project_state.json"
+  ]
+}

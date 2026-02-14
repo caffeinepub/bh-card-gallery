@@ -1,0 +1,65 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T07:32:17.269Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-40",
+        "summary": "Fix the Add/Edit Card flow so selecting a photo actually uploads/saves the image to the backend and persists after the dialog closes and the page refreshes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/CardFormDialog.tsx",
+          "frontend/src/components/CardPhotoUploader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/CardFormDialog.tsx",
+          "frontend/src/components/CardPhotoUploader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-41",
+        "summary": "Update the CardFormDialog submit logic to correctly orchestrate card creation/update with photo mutations using the existing React Query hooks (useAddCard, useUpdateCard, useAddCardPhoto, useRemoveCardPhoto), including handling these cases: add card with photo, add card without photo, edit card with unchanged photo, edit card with new/replaced photo, edit card with removed photo.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/CardFormDialog.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/CardFormDialog.tsx"
+        ]
+      },
+      {
+        "id": "REQ-42",
+        "summary": "Improve user-visible error handling for photo upload/save failures by surfacing the backend error message (when available) and distinguishing between (a) image processing/validation issues and (b) upload/save issues, so users can understand why the image did not upload.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/CardPhotoUploader.tsx",
+          "frontend/src/components/CardFormDialog.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/CardPhotoUploader.tsx",
+          "frontend/src/components/CardFormDialog.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/CardFormDialog.tsx",
+    "frontend/src/components/CardPhotoUploader.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
